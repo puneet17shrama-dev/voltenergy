@@ -1,10 +1,17 @@
 # VOLT ENERGY
 
-A responsive, single-page brand website built with HTML5, CSS3, and vanilla JavaScript.
+A responsive, single-page brand website built with HTML5, CSS3, vanilla JavaScript, and a small Node.js contact API.
 
 ## Run locally
 
-Open `index.html` in a browser. No build step, package installation, backend, or database is required.
+Install Node.js 20 or later, then run:
+
+```sh
+npm.cmd install
+npm.cmd start
+```
+
+Visit `http://localhost:3000`. The Express server serves the website and its contact API. Do not open `index.html` directly from the filesystem when testing submissions; the form requires the running server.
 
 ## Project files
 
@@ -12,12 +19,15 @@ Open `index.html` in a browser. No build step, package installation, backend, or
 - `css/style.css` contains the responsive visual design and animations.
 - `js/script.js` contains navigation, scroll, carousel, and form interactions.
 - `images/volt-lifestyle.jpg` is the locally stored lifestyle photograph.
+- `backend/server.js` serves the site, validates contact submissions, and stores them in SQLite.
+- `backend/data/volt-energy.sqlite` is created automatically when the server starts.
+- `package.json` lists the Node.js dependencies and start command.
 
 The product cans are original CSS illustrations; the page does not depend on remote product image assets. Google Fonts are loaded from Google Fonts when an internet connection is available, with local sans-serif fallbacks.
 
 ## Contact form
 
-The contact form validates required fields, email format, and minimum lengths in the browser. Submission is a frontend demonstration only: it displays a confirmation and does not send or store any data. Connect a backend or form service before using it to receive real messages.
+The contact form validates inputs in the browser and again on the server. Valid submissions are saved to the local SQLite database. The API accepts up to five submissions per IP address per 15 minutes. This starter stores messages locally; it does not email notifications or include an admin dashboard. Keep the database private and arrange secure backups and retention before using it with real customer data.
 
 ## Content note
 
