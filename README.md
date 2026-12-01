@@ -13,6 +13,12 @@ npm.cmd start
 
 Visit `http://localhost:3000`. The Express server serves the website and its contact API. Do not open `index.html` directly from the filesystem when testing submissions; the form requires the running server.
 
+## Deploy on Render
+
+The root `render.yaml` configures a Node.js web service with the repository root as its service directory. Render installs dependencies with `npm ci` and starts the app with `npm start`. Render supplies `PORT`; the server binds to `0.0.0.0` by default. No manually configured environment variables are required for startup.
+
+SQLite data is written to `backend/data/volt-energy.sqlite`, which is on Render's ephemeral filesystem by default. Configure a persistent disk and set `VOLT_DB_PATH` to a path on that disk if submissions need to survive deploys and restarts.
+
 ## Project files
 
 - `index.html` contains the complete single-page site and all sections.
@@ -20,6 +26,7 @@ Visit `http://localhost:3000`. The Express server serves the website and its con
 - `js/script.js` contains navigation, scroll, carousel, and form interactions.
 - `images/volt-lifestyle.jpg` is the locally stored lifestyle photograph.
 - `backend/server.js` serves the site, validates contact submissions, and stores them in SQLite.
+- `render.yaml` declares the Render build and start commands.
 - `backend/data/volt-energy.sqlite` is created automatically when the server starts.
 - `package.json` lists the Node.js dependencies and start command.
 
